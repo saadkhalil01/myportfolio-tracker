@@ -214,7 +214,7 @@ export default function StocksCharts({ portfolios, quotes = {} }) {
         data={middle.data}
         style={middle.defaultStyle}
         onStyleChange={(v) => setStyle(middle.styleKey, v)}
-        className="nested-chart-card"
+        className="nested-chart-card stock-chart-centered"
       />
       <ChartCard
         title="Unrealized P/L"
@@ -223,7 +223,7 @@ export default function StocksCharts({ portfolios, quotes = {} }) {
         showLegend={false}
         style={styles.pl}
         onStyleChange={(v) => setStyle('pl', v)}
-        className="nested-chart-card"
+        className="nested-chart-card stock-chart-centered"
       />
     </section>
   );

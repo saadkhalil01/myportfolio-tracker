@@ -58,7 +58,6 @@ export default function UpcomingDividends({ portfolios, onUpdateHolding, taxPerc
   const holdings = portfolios.flatMap((portfolio) => (portfolio.holdings || [])
     .filter((holding) => holding.name?.trim()).map((holding) => ({ portfolio, holding })));
   const entries = upcomingDividendEntries(portfolios, todayISO(), taxPercentage);
-  const total = entries.reduce((sum, entry) => sum + entry.expectedAmount, 0);
   const afterTax = entries.reduce((sum, entry) => sum + entry.expectedAfterTax, 0);
   return (
     <section className="card upcoming-dividends" aria-label="Upcoming stock dividends">

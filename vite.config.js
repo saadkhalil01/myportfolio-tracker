@@ -3,6 +3,10 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  // Web app unit tests only; mobile/ has its own `node --test` suite.
+  test: {
+    include: ['src/**/*.test.{js,jsx}'],
+  },
   // Local UI testing uses the deployed API; no local backend is started.
   server: {
     host: '127.0.0.1',

@@ -5,13 +5,11 @@ import {
   exportData,
   importData,
   DEFAULT_DATA,
-  fmt,
   syncValuationHistory,
   resetData,
   storageKeyForUser,
   assetTotals,
   portfolioAssets,
-  growthStats,
   pickRicherData,
   hasStocksInsights,
   syncStocksCategoryFromInsights,
@@ -278,11 +276,6 @@ export default function App() {
     return categoriesExPension + portfolioAssets(data.portfolios);
   }, [data.categories, data.portfolios, stocksLinked, totals.stocksValue]);
 
-  const growth = useMemo(
-    () => growthStats(data.valuationHistory),
-    [data.valuationHistory]
-  );
-
   // Portfolio value from Investments tab current totals
   const portfolioValue = totals.currentValue;
 
@@ -362,13 +355,7 @@ export default function App() {
             </h1>
             <p className="tagline">
               Portfolio ID: <strong>MP-{String(Math.round(portfolioValue || 782400)).slice(0, 6)}KL</strong>
-              {/* <span className="tagline-date">since{' '}
-                {new Date(data.startDate).toLocaleDateString('en-GB', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric',
-                })}
-                {' · '}<SyncStatus state={syncState} /></span> */}
+              {' · '}<SyncStatus state={syncState} />
             </p>
           </div>
         </div>

@@ -1572,17 +1572,6 @@ button {
   gap: 8px;
 }
 
-.chart-side-layout {
-  display: grid;
-  grid-template-columns: minmax(190px, 1.25fr) minmax(145px, 0.75fr);
-  align-items: center;
-  min-width: 0;
-}
-
-.chart-side-plot {
-  min-width: 0;
-}
-
 .chart-side-legend {
   display: flex;
   flex-direction: column;
@@ -1614,10 +1603,6 @@ button {
 }
 
 @media (max-width: 520px) {
-  .chart-side-layout {
-    grid-template-columns: 1fr;
-  }
-
   .chart-side-legend {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
@@ -2123,6 +2108,8 @@ input[type='number'] {
 .stock-insight-charts {
   margin: 0 0 12px;
 }
+
+.stock-insight-charts { align-items: stretch; }
 
 .insights-card .nested-chart-card {
   box-shadow: none;
@@ -3016,10 +3003,6 @@ input[type='number'] {
     padding: 10px;
   }
 
-  .insights-card .chart-side-layout {
-    grid-template-columns: 1fr;
-  }
-
   .insights-card .chart-side-legend {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3137,6 +3120,35 @@ input[type='number'] {
   justify-content: center;
   padding: 4px 8px 0;
   gap: 7px 8px;
+}
+
+.holding-chart-label path { fill: none; stroke: var(--text-muted); stroke-width: 1; }
+.holding-chart-label text { fill: var(--text-secondary); font-size: 11px; }
+
+.stock-chart-centered > .recharts-responsive-container {
+  margin-inline: auto;
+  max-width: 100%;
+}
+
+.stock-insight-charts > .stock-chart-centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.stock-insight-charts > .stock-chart-centered > .chart-header {
+  flex: 0 0 auto;
+}
+
+.stock-insight-charts > .stock-chart-centered > .recharts-responsive-container {
+  align-self: center;
+  height: 300px !important;
+  flex: 0 0 300px;
+}
+
+@media (max-width: 520px) {
+  .holding-chart-label text { font-size: 9px; }
 }
 
 .upcoming-dividends { margin: 16px 0; min-width: 0; }

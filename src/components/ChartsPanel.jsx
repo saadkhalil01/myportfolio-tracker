@@ -97,9 +97,9 @@ function legendFormatter(value, entry) {
   return pct != null ? `${value} · ${fmtPct(pct)}` : value;
 }
 
-function HoldingLegend({ data, side = false }) {
+function HoldingLegend({ data }) {
   return (
-    <div className={`chart-side-legend${side ? '' : ' chart-holding-legend'}`} aria-label="Chart legend">
+    <div className="chart-side-legend chart-holding-legend" aria-label="Chart legend">
       {data.map((entry) => (
         <div key={entry.id || entry.name} className="chart-side-legend-item">
           <span style={{ background: entry.color }} aria-hidden="true" />
@@ -108,6 +108,31 @@ function HoldingLegend({ data, side = false }) {
         </div>
       ))}
     </div>
+  );
+}
+
+// Slices below this share are too thin to label without overlapping; the tooltip still shows them.
+const MIN_LABEL_PCT = 3;
+
+function HoldingLabel({ cx, cy, midAngle, outerRadius, payload }) {
+  if (!(payload?.pct >= MIN_LABEL_PCT)) return null;
+  const RAD = Math.PI / 180;
+  const startX = cx + (outerRadius - 3) * Math.cos(-midAngle * RAD);
+  const startY = cy + (outerRadius - 3) * Math.sin(-midAngle * RAD);
+  const elbowX = cx + (outerRadius + 13) * Math.cos(-midAngle * RAD);
+  const elbowY = cy + (outerRadius + 13) * Math.sin(-midAngle * RAD);
+  const right = Math.cos(-midAngle * RAD) >= 0;
+  const endX = elbowX + (right ? 12 : -12);
+  const labelX = endX + (right ? 4 : -4);
+  const pct = payload?.pct;
+  const name = payload?.name || '';
+  const label = `${name} · ${fmtPct(pct)}`;
+  return (
+    <g className="holding-chart-label">
+      <path d={`M${startX},${startY}L${elbowX},${elbowY}L${endX},${elbowY}`} />
+      <circle cx={startX} cy={startY} r={2.5} fill={payload?.color} />
+      <text x={labelX} y={elbowY} textAnchor={right ? 'start' : 'end'} dominantBaseline="central">{label}</text>
+    </g>
   );
 }
 
@@ -170,32 +195,29 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
   }
 
   if (style === 'donut' || style === 'pie') {
-    if (sideLegend) {
+    if (sideLegend && holdingLegend) {
       return (
-        <div className="chart-side-layout">
-          <div className="chart-side-plot">
-            <ResponsiveContainer width="100%" height={240}>
-              <PieChart>
-                <Pie
-                  data={colored}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={style === 'donut' ? 58 : 0}
-                  outerRadius={88}
-                  paddingAngle={style === 'donut' ? 1.5 : 1}
-                  stroke="var(--surface-muted)"
-                  strokeWidth={2}
-                >
-                  {colored.map((entry) => (
-                    <Cell key={entry.id || entry.name} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip content={<ChartTooltip />} />
-              </PieChart>
-            </ResponsiveContainer>
-          </div>
-          <HoldingLegend data={colored} side />
-        </div>
+        <ResponsiveContainer width="100%" height={300}>
+          <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
+            <Pie
+              data={colored}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={style === 'donut' ? 68 : 0}
+              outerRadius="64%"
+              paddingAngle={style === 'donut' ? 1.5 : 1}
+              stroke="var(--surface-muted)"
+              strokeWidth={2}
+              labelLine={false}
+              label={HoldingLabel}
+            >
+              {colored.map((entry) => (
+                <Cell key={entry.id || entry.name} fill={entry.color} />
+              ))}
+            </Pie>
+            <Tooltip content={<ChartTooltip />} />
+          </PieChart>
+        </ResponsiveContainer>
       );
     }
 

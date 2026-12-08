@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { fmt, uid, numberInputValue } from '../storage.js';
 import { normalizeSymbol } from '../psxQuotes.js';
-import MoneyInput from './MoneyInput.jsx';
 import StockCategorySelect from './StockCategorySelect.jsx';
 import StockLogo from './StockLogo.jsx';
 import StocksCharts from './StocksCharts.jsx';
@@ -403,7 +402,7 @@ export default function StocksBreakdown({
                       </tr>
                     ) : (
                       sortHoldings(p.holdings, sortBy, sortDir, quotes).map((h) => {
-                        const { q, price, shares: sharesN, cost, value, pl } = holdingMetrics(
+                        const { q, price, cost, value, pl } = holdingMetrics(
                           h,
                           quotes
                         );
