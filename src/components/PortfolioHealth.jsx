@@ -142,7 +142,6 @@ export default function PortfolioHealth({ categories, totals, liabilitiesTotal }
         >
           <div className="health-gauge-center">
             <strong>{score}</strong>
-            <span>/ 100</span>
           </div>
         </div>
         <div className="health-heading">
