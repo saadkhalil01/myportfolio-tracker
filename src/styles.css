@@ -2118,7 +2118,7 @@ input[type='number'] {
 }
 
 .insights-card .nested-chart-card h2 {
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .insight-stats {
@@ -3133,8 +3133,11 @@ input[type='number'] {
 .stock-insight-charts > .stock-chart-centered {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   min-height: 0;
+}
+
+.stock-insight-charts > .stock-chart-centered > .empty-note {
+  margin-block: auto;
 }
 
 .stock-insight-charts > .stock-chart-centered > .chart-header {
@@ -3143,6 +3146,8 @@ input[type='number'] {
 
 .stock-insight-charts > .stock-chart-centered > .recharts-responsive-container {
   align-self: center;
+  display: flex;
+  align-items: center;
   height: 300px !important;
   flex: 0 0 300px;
 }
