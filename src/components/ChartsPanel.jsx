@@ -301,9 +301,9 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
               strokeLinejoin="miter"
               strokeLinecap="butt"
             dataKey="value"
-            stroke="#244bea"
+            stroke="var(--primary)"
             strokeWidth={2.5}
-            dot={{ r: 4, fill: '#244bea', strokeWidth: 0 }}
+            dot={{ r: 4, fill: 'var(--primary)', strokeWidth: 0 }}
             activeDot={{ r: 5 }}
             name="Value"
           />
@@ -318,8 +318,8 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
         <AreaChart data={colored} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#244bea" stopOpacity={0.28} />
-              <stop offset="100%" stopColor="#244bea" stopOpacity={0.02} />
+              <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid stroke="var(--border)" vertical={false} />
@@ -332,7 +332,7 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
               strokeLinejoin="miter"
               strokeLinecap="butt"
             dataKey="value"
-            stroke="#244bea"
+            stroke="var(--primary)"
             strokeWidth={2}
             fill={`url(#${gradientId})`}
             name="Value"
@@ -419,7 +419,7 @@ export default function ChartsPanel({ categories, totals, liabilitiesTotal, char
 
   const comparison = [
     { name: 'Invested', value: totals.invested, color: '#64748b' },
-    { name: 'Assets', value: totals.currentValue, color: '#1a56db' },
+    { name: 'Assets', value: totals.currentValue, color: 'var(--primary)' },
   ];
 
   const setStyle = (key, value) => {

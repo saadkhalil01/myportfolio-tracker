@@ -25,19 +25,26 @@ function GoogleIcon() {
   );
 }
 
-function ThemeToggle({ theme, onToggleTheme }) {
-  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+function ThemePicker({ themes = [], theme, onThemeChange }) {
   return (
-    <button
-      type="button"
-      className="btn theme-toggle"
-      onClick={onToggleTheme}
-      aria-label={`Switch to ${nextTheme} theme`}
-      title={`Switch to ${nextTheme} theme`}
-    >
-      <AppIcon name={nextTheme} size={19} weight="bold" />
-      <span>Switch to {nextTheme} mode</span>
-    </button>
+    <div className="menu-themes" role="group" aria-label="Themes">
+      <span className="menu-section-label">Themes</span>
+      {themes.map((t) => (
+        <button
+          key={t.id}
+          type="button"
+          className="theme-option"
+          aria-pressed={theme === t.id}
+          onClick={() => onThemeChange?.(t.id)}
+        >
+          <span className="theme-swatch" aria-hidden="true">
+            {t.swatches.map((c) => <i key={c} style={{ background: c }} />)}
+          </span>
+          {t.label}
+          {theme === t.id ? <AppIcon name="check" size={16} className="theme-option-check" /> : null}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -53,7 +60,8 @@ function HeaderActionsMenu({
   activeTab,
   onNavigate,
   theme,
-  onToggleTheme,
+  themes,
+  onThemeChange,
 }) {
   const menuRef = useRef(null);
   const run = (action) => {
@@ -79,7 +87,7 @@ function HeaderActionsMenu({
             </button>
           ))}
         </div>
-        <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+        <ThemePicker themes={themes} theme={theme} onThemeChange={onThemeChange} />
         {onSignIn ? (
           <button type="button" disabled={busy} onClick={() => run(onSignIn)}>
             <GoogleIcon /> {busy ? 'Signing in…' : 'Sign in with Google'}
@@ -113,7 +121,8 @@ export default function AuthBar({
   activeTab,
   onNavigate,
   theme,
-  onToggleTheme,
+  themes,
+  onThemeChange,
 }) {
   const { user, loading, configured, signInWithGoogle, signOut } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -123,7 +132,7 @@ export default function AuthBar({
     return (
       <div className="auth-bar">
         <span className="auth-muted">Cloud sync offline</span>
-        <HeaderActionsMenu {...{ onExport, onImport, onReset, resetting, navItems, activeTab, onNavigate, theme, onToggleTheme }} />
+        <HeaderActionsMenu {...{ onExport, onImport, onReset, resetting, navItems, activeTab, onNavigate, theme, themes, onThemeChange }} />
       </div>
     );
   }
@@ -132,7 +141,7 @@ export default function AuthBar({
     return (
       <div className="auth-bar">
         <span className="auth-muted">Checking account…</span>
-        <HeaderActionsMenu {...{ onExport, onImport, onReset, resetting, navItems, activeTab, onNavigate, theme, onToggleTheme }} />
+        <HeaderActionsMenu {...{ onExport, onImport, onReset, resetting, navItems, activeTab, onNavigate, theme, themes, onThemeChange }} />
       </div>
     );
   }
@@ -176,7 +185,7 @@ export default function AuthBar({
           </span>
         </div>
         <HeaderActionsMenu
-          {...{ onExport, onImport, onReset, resetting, busy, navItems, activeTab, onNavigate, theme, onToggleTheme }}
+          {...{ onExport, onImport, onReset, resetting, busy, navItems, activeTab, onNavigate, theme, themes, onThemeChange }}
           onSignOut={handleSignOut}
         />
         {error ? <span className="auth-error">{error}</span> : null}
@@ -187,7 +196,7 @@ export default function AuthBar({
   return (
     <div className="auth-bar">
       <HeaderActionsMenu
-        {...{ onExport, onImport, onReset, resetting, busy, navItems, activeTab, onNavigate, theme, onToggleTheme }}
+        {...{ onExport, onImport, onReset, resetting, busy, navItems, activeTab, onNavigate, theme, themes, onThemeChange }}
         onSignIn={handleSignIn}
       />
       {error ? <span className="auth-error">{error}</span> : null}

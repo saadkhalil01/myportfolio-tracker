@@ -147,11 +147,11 @@ export default function StocksCharts({ portfolios, quotes = {} }) {
     // Cost includes idle cash (capital sitting in brokerage); market = stocks + cash
     const costVsMarket = [
       { name: 'Cost + cash', value: totalCost + cash, color: '#64748b' },
-      { name: 'Market + cash', value: totalMarket + cash, color: '#1a56db' },
+      { name: 'Market + cash', value: totalMarket + cash, color: 'var(--primary)' },
     ].filter((d) => d.value > 0);
 
     const stocksVsCash = [
-      { name: 'Stocks', value: totalMarket, color: '#1a56db' },
+      { name: 'Stocks', value: totalMarket, color: 'var(--primary)' },
       ...(cash > 0 ? [{ name: CASH_LABEL, value: cash, color: CASH_COLOR }] : []),
     ].filter((d) => d.value > 0);
 

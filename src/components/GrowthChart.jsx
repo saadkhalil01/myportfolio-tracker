@@ -70,7 +70,7 @@ export default function GrowthChart({ history, startDate, currentValue, invested
 
   const stats = useMemo(() => growthStats(series), [series]);
 
-  const stroke = '#244bea';
+  const stroke = 'var(--primary)';
   const fillId = 'growthFill';
 
   const addPoint = () => {

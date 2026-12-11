@@ -44,9 +44,17 @@ const NAV_ITEMS = [
 const NAV_STORAGE_KEY = 'myportfolio-active-tab-v2';
 const THEME_STORAGE_KEY = 'myportfolio-export-theme';
 
+// `mode` picks the light or dark base rules; `palette` layers a theme's own colors on top.
+const THEMES = [
+  { id: 'neon', label: 'Neon', mode: 'dark', metaColor: '#050505', swatches: ['#050505', '#39ff14', '#f4f2ea'] },
+  { id: 'light', label: 'Light', mode: 'light', metaColor: '#ffffff', swatches: ['#fcfcf9', '#244bea', '#17213b'] },
+  { id: 'dark', label: 'Dark', mode: 'dark', metaColor: '#071116', swatches: ['#11182a', '#8299ff', '#f5f6fc'] },
+];
+
 function loadTheme() {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return THEMES.some((t) => t.id === saved) ? saved : 'light';
   } catch {
     return 'light';
   }
@@ -176,12 +184,11 @@ export default function App() {
   }, [tab]);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      'content',
-      theme === 'light' ? '#ffffff' : '#071116'
-    );
+    const active = THEMES.find((t) => t.id === theme) || THEMES[1];
+    document.documentElement.dataset.theme = active.mode;
+    document.documentElement.dataset.palette = active.id;
+    document.documentElement.style.colorScheme = active.mode;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', active.metaColor);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
@@ -376,7 +383,8 @@ export default function App() {
         <div className="topbar-actions">
           <AuthBar
             theme={theme}
-            onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+            themes={THEMES}
+            onThemeChange={setTheme}
             onExport={() => exportData(data)}
             onImport={() => fileInputRef.current?.click()}
             onReset={() => setResetStep(1)}
