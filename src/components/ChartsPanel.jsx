@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
   Legend,
+  LabelList,
   LineChart,
   Line,
   AreaChart,
@@ -246,12 +247,13 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
   }
 
   if (style === 'hbar') {
+    // Holdings print each share beside its bar, so they need no legend and can use the full height.
     return (
-      <ResponsiveContainer width="100%" height={240}>
+      <ResponsiveContainer width="100%" height={holdingLegend ? 300 : 240}>
         <BarChart
           data={colored}
           layout="vertical"
-          margin={{ top: 8, right: 12, left: 4, bottom: 0 }}
+          margin={{ top: 8, right: holdingLegend ? 48 : 12, left: 4, bottom: 0 }}
         >
           <CartesianGrid stroke="var(--border)" horizontal={false} />
           <XAxis
@@ -268,13 +270,17 @@ function FlexibleChart({ data, style, chartId, sideLegend = false, holdingLegend
             axisLine={false}
             tickLine={false}
             width={88}
+            interval={0}
           />
           <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(26, 35, 50, 0.04)' }} />
-          {legend}
+          {!holdingLegend && legend}
           <Bar dataKey="value" radius={0} maxBarSize={22} name="Value">
             {colored.map((entry) => (
               <Cell key={entry.id || entry.name} fill={entry.color} />
             ))}
+            {holdingLegend && (
+              <LabelList dataKey="pct" position="right" formatter={fmtPct} style={axisTick} />
+            )}
           </Bar>
         </BarChart>
       </ResponsiveContainer>
