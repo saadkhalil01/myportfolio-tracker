@@ -63,6 +63,7 @@ const ICONS = {
   investments: Wallet,
   liabilities: Receipt,
   targets: Target,
+  zakat: Moon,
   stocks: ChartBar,
   export: Upload,
   import: Download,

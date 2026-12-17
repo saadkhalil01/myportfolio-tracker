@@ -24,6 +24,7 @@ import CategoriesTable from './components/CategoriesTable.jsx';
 import ChartsPanel from './components/ChartsPanel.jsx';
 import Liabilities from './components/Liabilities.jsx';
 import Targets from './components/Targets.jsx';
+import Zakat from './components/Zakat.jsx';
 import StocksBreakdown from './components/StocksBreakdown.jsx';
 import GrowthChart from './components/GrowthChart.jsx';
 import AuthBar from './components/AuthBar.jsx';
@@ -37,6 +38,7 @@ const NAV_ITEMS = [
   { id: 'growth', label: 'Growth' },
   { id: 'investments', label: 'Portfolio' },
   { id: 'liabilities', label: 'Liabilities' },
+  { id: 'zakat', label: 'Zakat' },
   { id: 'targets', label: 'Targets' },
   { id: 'stocks', label: 'Stocks' },
 ];
@@ -461,6 +463,15 @@ export default function App() {
             onPayoffChange={(payoffSettings) => setData((prev) => ({ ...prev, payoffSettings }))}
             liabilities={data.liabilities}
             onChange={(liabilities) => setData((prev) => ({ ...prev, liabilities }))}
+          />
+        )}
+
+        {tab === 'zakat' && (
+          <Zakat
+            assets={totals.currentValue}
+            liabilitiesTotal={liabilitiesTotal}
+            settings={data.zakatSettings}
+            onSettingsChange={(zakatSettings) => setData((prev) => ({ ...prev, zakatSettings }))}
           />
         )}
 

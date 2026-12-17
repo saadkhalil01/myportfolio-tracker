@@ -3218,3 +3218,25 @@ input[type='number'] {
 .payoff-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .payoff-heading h3 { margin: 0; }
 .payoff-heading .btn { padding: 4px 10px; min-height: 30px; font-size: 12px; }
+
+/* ---------- zakat page ---------- */
+.zakat-card h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.zakat-inputs { display: grid; grid-template-columns: 6rem minmax(0, 14rem) auto; gap: 10px; align-items: end; margin: 16px 0 12px; }
+.zakat-inputs label { display: grid; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.zakat-inputs .cell-input { width: 100%; min-height: 36px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); text-align: left; font-size: 13px; }
+.zakat-inputs .zakat-toggle { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--text); font-size: 13px; cursor: pointer; }
+.zakat-summary { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px; background: var(--accent-soft); border-radius: 8px; font-size: 12px; }
+.zakat-summary span { display: grid; gap: 4px; }
+.zakat-summary .zakat-due strong { font-size: 18px; color: var(--accent); }
+.zakat-year { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 18px; font-size: 13px; }
+.zakat-year > div { display: grid; gap: 4px; }
+.zakat-year > div:last-child { text-align: right; }
+.zakat-year small { color: var(--text-secondary); font-size: 11px; }
+.zakat-countdown { text-align: center; }
+.zakat-countdown strong { font-size: 16px; }
+.zakat-progress { height: 8px; margin-top: 10px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.zakat-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+@media (max-width: 640px) {
+  .zakat-inputs { grid-template-columns: 5rem minmax(0, 1fr); }
+  .zakat-inputs .zakat-toggle { grid-column: 1 / -1; }
+}
