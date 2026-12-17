@@ -8,6 +8,7 @@ import AppIcon from './AppIcon.jsx';
 import PortfolioHeader from './PortfolioHeader.jsx';
 import UpcomingDividends from './UpcomingDividends.jsx';
 import { stockColor } from '../stockColors.js';
+import { peVerdict, usePsxValuations } from '../stockValuation.js';
 
 const STRATEGIES = [
   { id: 'dividend', label: 'Dividend' },
@@ -125,6 +126,7 @@ export default function StocksBreakdown({
       ],
     [portfolios]
   );
+  const valuations = usePsxValuations(symbols);
 
   const marketStats = useMemo(() => {
     let marketValue = 0;
@@ -385,6 +387,7 @@ export default function StocksBreakdown({
                     <tr>
                       <th>Stock</th>
                       <th className="num">Price</th>
+                      <th className="num">P/E</th>
                       <th className="num">Avg buy</th>
                       <th className="num">Shares</th>
                       <th className="num">Cost</th>
@@ -396,7 +399,7 @@ export default function StocksBreakdown({
                   <tbody>
                     {p.holdings.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="empty-row">
+                        <td colSpan={9} className="empty-row">
                           No stocks yet — add your holdings below.
                         </td>
                       </tr>
@@ -406,6 +409,8 @@ export default function StocksBreakdown({
                           h,
                           quotes
                         );
+                        const valuation = valuations[normalizeSymbol(h.name)];
+                        const verdict = peVerdict(valuation);
                         const dayClass =
                           q?.change > 0 ? 'positive' : q?.change < 0 ? 'negative' : '';
 
@@ -468,6 +473,14 @@ export default function StocksBreakdown({
                                 <span className="muted">…</span>
                               ) : (
                                 <span className="muted">—</span>
+                              )}
+                            </td>
+                            <td className="num pe-cell" title={verdict?.note}>
+                              <span className="price-main">
+                                {valuation?.pe > 0 ? fmtPrice(valuation.pe, 1) : '—'}
+                              </span>
+                              {verdict && (
+                                <span className={`pe-badge pe-badge--${verdict.tone}`}>{verdict.label}</span>
                               )}
                             </td>
                             <td className="num">
