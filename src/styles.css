@@ -3223,7 +3223,7 @@ input[type='number'] {
 .zakat-card h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .zakat-inputs { display: grid; grid-template-columns: 6rem minmax(0, 14rem) auto; gap: 10px; align-items: end; margin: 16px 0 12px; }
 .zakat-inputs label { display: grid; gap: 5px; color: var(--text-secondary); font-size: 12px; }
-.zakat-inputs .cell-input { width: 100%; min-height: 36px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); text-align: left; font-size: 13px; }
+.zakat-inputs .cell-input { appearance: none; width: 100%; min-height: 36px; padding: 7px 32px 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b778c' d='M3 4.5L6 8l3-3.5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--text); text-align: left; font-size: 13px; cursor: pointer; }
 .zakat-inputs .zakat-toggle { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--text); font-size: 13px; cursor: pointer; }
 .zakat-summary { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px; background: var(--accent-soft); border-radius: 8px; font-size: 12px; }
 .zakat-summary span { display: grid; gap: 4px; }
