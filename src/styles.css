@@ -2615,7 +2615,8 @@ input[type='number'] {
     z-index: 90;
     inset: auto max(8px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     width: auto;
     max-width: 480px;
     min-height: 68px;
@@ -2729,16 +2730,16 @@ input[type='number'] {
     justify-content: center;
   }
 
-  .topbar:has(.auth-bar-user) {
+  .topbar {
     flex-wrap: nowrap;
   }
 
-  .topbar:has(.auth-bar-user) .brand {
+  .topbar .brand {
     width: auto;
     flex: 1 1 auto;
   }
 
-  .topbar:has(.auth-bar-user) .topbar-actions {
+  .topbar .topbar-actions {
     width: auto;
     flex: 0 0 auto;
   }
