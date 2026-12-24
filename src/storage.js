@@ -506,6 +506,12 @@ export function importData(file) {
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
 
+export const fmtPrice = (n, digits = 2) =>
+  Number(n || 0).toLocaleString('en-PK', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: digits,
+  });
+
 export const fmt = (n) =>
   Number(n || 0).toLocaleString('en-PK', { maximumFractionDigits: 0 });
 

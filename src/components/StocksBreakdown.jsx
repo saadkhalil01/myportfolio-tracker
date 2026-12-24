@@ -1,14 +1,12 @@
 import { useMemo, useState } from 'react';
-import { fmt, uid, numberInputValue } from '../storage.js';
+import { fmt, fmtPrice, uid } from '../storage.js';
 import { normalizeSymbol } from '../psxQuotes.js';
-import StockCategorySelect from './StockCategorySelect.jsx';
-import StockLogo from './StockLogo.jsx';
+import HoldingRow from './HoldingRow.jsx';
 import StocksCharts from './StocksCharts.jsx';
 import AppIcon from './AppIcon.jsx';
 import PortfolioHeader from './PortfolioHeader.jsx';
 import UpcomingDividends from './UpcomingDividends.jsx';
-import { stockColor } from '../stockColors.js';
-import { peVerdict, usePsxValuations } from '../stockValuation.js';
+import { usePsxValuations } from '../stockValuation.js';
 
 const STRATEGIES = [
   { id: 'dividend', label: 'Dividend' },
@@ -25,12 +23,6 @@ const SORT_OPTIONS = [
   { id: 'price', label: 'Price' },
   { id: 'avgBuy', label: 'Avg buy' },
 ];
-
-const fmtPrice = (n, digits = 2) =>
-  Number(n || 0).toLocaleString('en-PK', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: digits,
-  });
 
 function holdingCost(h) {
   return Number(h.avgBuy || 0) * Number(h.shares || 0);
@@ -113,6 +105,7 @@ export default function StocksBreakdown({
 }) {
   const [sortBy, setSortBy] = useState('value');
   const [sortDir, setSortDir] = useState('desc');
+  const [addedId, setAddedId] = useState(null);
 
   const symbols = useMemo(
     () =>
@@ -176,6 +169,8 @@ export default function StocksBreakdown({
   };
 
   const addHolding = (portfolioId) => {
+    const id = uid();
+    setAddedId(id);
     onChange(
       portfolios.map((p) =>
         p.id === portfolioId
@@ -183,7 +178,7 @@ export default function StocksBreakdown({
               ...p,
               holdings: [
                 ...p.holdings,
-                { id: uid(), name: '', category: '', avgBuy: 0, shares: 0 },
+                { id, name: '', category: '', avgBuy: 0, shares: 0 },
               ],
             }
           : p
@@ -382,158 +377,29 @@ export default function StocksBreakdown({
               </div>
 
               <div className="table-wrap">
-                <table className="data-table holdings-table">
-                  <thead>
-                    <tr>
-                      <th>Stock</th>
-                      <th className="num">Price</th>
-                      <th className="num">P/E</th>
-                      <th className="num">Avg buy</th>
-                      <th className="num">Shares</th>
-                      <th className="num">Cost</th>
-                      <th className="num">Value</th>
-                      <th className="num">P/L</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {p.holdings.length === 0 ? (
-                      <tr>
-                        <td colSpan={9} className="empty-row">
-                          No stocks yet — add your holdings below.
-                        </td>
-                      </tr>
-                    ) : (
-                      sortHoldings(p.holdings, sortBy, sortDir, quotes).map((h) => {
-                        const { q, price, cost, value, pl } = holdingMetrics(
-                          h,
-                          quotes
-                        );
-                        const valuation = valuations[normalizeSymbol(h.name)];
-                        const verdict = peVerdict(valuation);
-                        const dayClass =
-                          q?.change > 0 ? 'positive' : q?.change < 0 ? 'negative' : '';
-
-                        return (
-                          <tr
-                            key={h.id}
-                            className="category-row"
-                            style={{ '--category-bg': stockColor(h) }}
-                          >
-                            <td>
-                              <div className="stock-name-cell">
-                                <label
-                                  className="category-color-picker-wrap"
-                                  title={`Choose color for ${h.name || 'stock'}`}
-                                >
-                                  <input
-                                    className="category-color-picker"
-                                    type="color"
-                                    value={stockColor(h)}
-                                    aria-label={`Choose color for ${h.name || 'stock'}`}
-                                    onChange={(event) =>
-                                      updateHolding(p.id, h.id, 'customColor', event.target.value)
-                                    }
-                                  />
-                                </label>
-                                <StockCategorySelect
-                                  value={h.category}
-                                  stockName={h.name}
-                                  color={stockColor(h)}
-                                  onChange={(value) =>
-                                    updateHolding(p.id, h.id, 'category', value)
-                                  }
-                                />
-                                <StockLogo name={h.name} category={h.category} color={stockColor(h)} />
-                                <input
-                                  className="cell-input name"
-                                  value={h.name}
-                                  onChange={(e) =>
-                                    updateHolding(p.id, h.id, 'name', e.target.value)
-                                  }
-                                  placeholder="e.g. EFERT"
-                                />
-                              </div>
-                            </td>
-                            <td className="num price-cell">
-                              {price != null ? (
-                                <>
-                                  <span className="price-main">{fmtPrice(price)}</span>
-                                  {q.change != null && (
-                                    <span className={`price-chg ${dayClass}`}>
-                                      {q.change >= 0 ? '+' : ''}
-                                      {fmtPrice(q.change)}
-                                      {q.changePct != null
-                                        ? ` (${q.changePct >= 0 ? '+' : ''}${fmtPrice(q.changePct)}%)`
-                                        : ''}
-                                    </span>
-                                  )}
-                                </>
-                              ) : quoteStatus === 'loading' ? (
-                                <span className="muted">…</span>
-                              ) : (
-                                <span className="muted">—</span>
-                              )}
-                            </td>
-                            <td className="num pe-cell" title={verdict?.note}>
-                              <span className="price-main">
-                                {valuation?.pe > 0 ? fmtPrice(valuation.pe, 1) : '—'}
-                              </span>
-                              {verdict && (
-                                <span className={`pe-badge pe-badge--${verdict.tone}`}>{verdict.label}</span>
-                              )}
-                            </td>
-                            <td className="num">
-                              <input
-                                className="cell-input num"
-                                type="number"
-                                step="any"
-                                value={h.avgBuy}
-                                onChange={(e) =>
-                                  updateHolding(p.id, h.id, 'avgBuy', numberInputValue(e.target.value))
-                                }
-                              />
-                            </td>
-                            <td className="num">
-                              <input
-                                className="cell-input num"
-                                type="number"
-                                step="any"
-                                value={h.shares}
-                                onChange={(e) =>
-                                  updateHolding(p.id, h.id, 'shares', numberInputValue(e.target.value))
-                                }
-                              />
-                            </td>
-                            <td className="num">{fmt(cost)}</td>
-                            <td className="num">
-                              {price != null ? fmt(value) : '—'}
-                            </td>
-                            <td
-                              className={`num ${
-                                price == null ? '' : pl >= 0 ? 'positive' : 'negative'
-                              }`}
-                            >
-                              {price == null
-                                ? '—'
-                                : `${pl >= 0 ? '+' : ''}${fmt(pl)}`}
-                            </td>
-                            <td className="row-actions">
-                              <button
-                                type="button"
-                                className="btn-icon"
-                                title="Remove stock"
-                                onClick={() => removeHolding(p.id, h.id)}
-                              >
-                                <AppIcon name="remove" size={16} />
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })
-                    )}
-                  </tbody>
-                </table>
+                {p.holdings.length === 0 ? (
+                  <p className="holding-empty">No stocks yet — add your holdings below.</p>
+                ) : (
+                  <>
+                    <div className="holding-row holding-head">
+                      <span>Stock</span>
+                      <span className="holding-num">Invested</span>
+                      <span className="holding-num">P/L</span>
+                    </div>
+                    {sortHoldings(p.holdings, sortBy, sortDir, quotes).map((h) => (
+                      <HoldingRow
+                        key={h.id}
+                        holding={h}
+                        metrics={holdingMetrics(h, quotes)}
+                        valuation={valuations[normalizeSymbol(h.name)]}
+                        quoteStatus={quoteStatus}
+                        defaultOpen={h.id === addedId}
+                        onUpdate={(field, value) => updateHolding(p.id, h.id, field, value)}
+                        onRemove={() => removeHolding(p.id, h.id)}
+                      />
+                    ))}
+                  </>
+                )}
               </div>
 
               <button

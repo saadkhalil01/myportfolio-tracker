@@ -89,8 +89,8 @@ body, [data-theme='light'] body {
 .header-menu-trigger, .auth-user { color: var(--text); }
 .portfolio-name, .portfolio-cash-row .cell-input.num.money-input { color: var(--text); }
 .portfolio-summary-line, .insights-card .portfolio-summary-line { color: var(--text-secondary); border-color: var(--border); }
-.insights-card .holdings-table, .insights-card .holdings-table th:first-child, .insights-card .holdings-table td:first-child, .insights-card .portfolio-card .table-wrap { background: var(--surface); border-color: var(--border); }
-.data-table th, .insights-card .holdings-table thead th:first-child { background: var(--surface-muted); color: var(--text-muted); }
+.insights-card .portfolio-card .table-wrap { background: var(--surface); border-color: var(--border); }
+.data-table th { background: var(--surface-muted); color: var(--text-muted); }
 .data-table td, .cell-input { color: var(--text); border-color: var(--border); }
 .market-art { display: none; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -126,9 +126,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 [data-theme='light'] .insights-card .insight-stat-primary .stat-label { color: var(--on-primary-muted); }
 .stat-input, .chart-card select, [data-theme='light'] .chart-card select,
 .portfolio-meta-row .cell-input, .portfolio-card-head > .cell-input { border-radius: 0; border-color: var(--border); background-color: var(--surface-muted); color: var(--text); }
-.holdings-table, .holdings-table th:first-child, .holdings-table td:first-child,
 .portfolio-card .table-wrap { background: var(--surface); border-color: var(--border); }
-.holdings-table thead th:first-child { background: var(--surface-muted); }
 .data-table tbody tr:hover td, .cell-input:focus { background: var(--surface-muted); }
 .data-table td.positive, .positive { color: var(--green) !important; }
 .data-table td.negative, .negative { color: var(--red) !important; }

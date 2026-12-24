@@ -186,7 +186,7 @@ export default function CategoriesTable({
                       />
                     </div>
                   </td>
-                  <td className="num">
+                  <td className="num" data-label="Invested">
                     {goldLinked ? (
                       <span className="gold-invested-qty" title="Same as gold quantity (tola/gram)">
                         <input
@@ -211,7 +211,7 @@ export default function CategoriesTable({
                       />
                     )}
                   </td>
-                  <td className="num">
+                  <td className="num" data-label="Current value">
                     {linked ? (
                       <span className="linked-value" title="From Stocks insights">
                         {fmt(c.currentValue)}
@@ -261,11 +261,11 @@ export default function CategoriesTable({
                       />
                     )}
                   </td>
-                  <td className={`num ${gainClass}`}>
+                  <td className={`num ${gainClass}`} data-label="Gain">
                     {gain >= 0 ? '+' : ''}
                     {fmt(gain)}
                   </td>
-                  <td className={`num ${gainClass}`}>{fmtPct(pct)}</td>
+                  <td className={`num ${gainClass}`} data-label="Change %">{fmtPct(pct)}</td>
                   <td className="row-actions">
                     <button
                       className="btn-icon category-more-btn"
