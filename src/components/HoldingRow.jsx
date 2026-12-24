@@ -17,7 +17,7 @@ const showDialog = (el) => {
 export default function HoldingRow({ holding, metrics, valuation, quoteStatus, defaultOpen, onUpdate, onRemove }) {
   const [open, setOpen] = useState(defaultOpen);
   const close = () => setOpen(false);
-  const { q, price, cost, value, pl } = metrics;
+  const { q, price, shares, cost, value, pl } = metrics;
   const color = stockColor(holding);
   const label = holding.name || 'stock';
   const verdict = peVerdict(valuation);
@@ -27,7 +27,10 @@ export default function HoldingRow({ holding, metrics, valuation, quoteStatus, d
     <>
       <button type="button" className="holding-row" aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <StockLogo name={holding.name} category={holding.category} color={color} />
-        <span className="holding-name">{holding.name || 'New stock'}</span>
+        <span className="holding-name">
+          {holding.name || 'New stock'}
+          <small>{fmtPrice(shares)} {shares === 1 ? 'share' : 'shares'}</small>
+        </span>
         <span className="holding-num">{fmt(cost)}</span>
         <span className={`holding-num ${price == null ? '' : pl >= 0 ? 'positive' : 'negative'}`}>
           {price == null ? '—' : signed(pl, fmt)}
